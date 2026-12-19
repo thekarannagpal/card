@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karan Nagpal · Software Engineer</title>
+<style>
+  * { box-sizing: border-box }
+  :root {
+    color-scheme: light;
+    --page:#edf3fa; --card:#fff; --ink:#15253e; --muted:#556782;
+    --line:#e3eaf3; --chip:#f3f6fb; --avatar:#183660;
+    --sky:#83bbf6; --horizon:#fff1d8; --sun:#fff9e3;
+    --far:#94bde5; --mid:#639ace; --near:#326ea8; --forest:#174879; --front:#0e3055;
+  }
+  :root[data-theme="dark"] {
+    color-scheme:dark;
+    --page:#09111f; --card:#142238; --ink:#f2f6ff; --muted:#b2c1d9;
+    --line:#2b3d57; --chip:#20334f; --avatar:#28518a;
+    --sky:#0c1942; --horizon:#726fb5; --sun:#f6f3ff;
+    --far:#505994; --mid:#344983; --near:#253b70; --forest:#142956; --front:#091b39;
+  }
+  body {
+    margin:0; min-height:100vh; min-height:100svh; display:grid; place-items:center;
+    padding:24px 16px; background:var(--page); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  }
+  main {
+    width:min(100%,480px); min-width:0; overflow:hidden; border-radius:26px;
+    background:var(--card); box-shadow:0 22px 56px -20px #102e5940,0 3px 10px #102e590a;
+    --pad:clamp(20px,7vw,36px);
+  }
+  header { position:relative; height:clamp(150px,40vw,190px) }
+  .landscape { width:100%; height:100%; display:block }
+  .stars, [data-theme="dark"] .birds { display:none }
+  [data-theme="dark"] .stars { display:block }
+  button {
+    position:absolute; top:16px; right:16px; border:none; border-radius:24px; cursor:pointer;
+    display:flex; padding:4px; background:var(--card); color:var(--muted);
+    box-shadow:0 2px 8px #132d5526;
+  }
+  button:focus-visible { outline:3px solid var(--ink); outline-offset:3px }
+  button svg { width:36px; height:36px; padding:8px; border-radius:50% }
+  [aria-pressed="false"] .day, [aria-pressed="true"] .night { background:var(--avatar); color:white }
+  .details { padding:0 var(--pad) var(--pad); position:relative; display:flow-root }
+  .avatar {
+    width:104px; height:104px; margin-top:-52px; border:5px solid var(--card);
+    border-radius:50%; background:var(--avatar); color:white; display:grid; place-items:center;
+    font-size:36px; font-weight:600; letter-spacing:-1px;
+  }
+  h1 { margin:16px 0 6px; font-size:clamp(30px,7vw,36px); letter-spacing:-.04em }
+  p { margin:0; font-size:18px; line-height:1.45; color:var(--muted) }
+  h2 {
+    margin:26px 0 15px; padding-top:24px; border-top:1px solid var(--line);
+    text-transform:uppercase; font-size:12px; letter-spacing:.14em; color:var(--muted);
+  }
+  ul { display:flex; flex-wrap:wrap; gap:10px; margin:0; padding:0 }
+  li {
+    display:flex; align-items:center; gap:8px; padding:11px 15px; border-radius:12px;
+    background:var(--chip); font-size:15px; font-weight:600;
+  }
+  li svg { width:21px; height:21px }
+  @media(max-width:460px) {
+    li { padding:10px 9px; font-size:14px; gap:5px }
+    ul { gap:7px }
+    li svg { width:18px; height:18px }
+  }
+  @media(max-width:380px) { .landscape > circle { cx: 263px } }
+</style>
+</head>
+<body>
+<script>
+  const root = document.documentElement;
+  let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  try { theme = localStorage.getItem('profile-theme') || theme } catch {}
+  root.dataset.theme = theme;
+</script>
+<main aria-labelledby="name">
+  <header>
+    <svg class="landscape" viewBox="0 0 480 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="var(--sky)"/>
+          <stop offset=".7" stop-color="var(--horizon)"/>
+        </linearGradient>
+        <path id="pine" d="M0 0L-3 10L-1.5 9L-5 17L-2 16L-7 24L-3 23L-9 32H9L3 23L7 24L2 16L5 17L1.5 9L3 10Z"/>
+      </defs>
+      <rect width="480" height="190" fill="url(#sky)"/>
+      <g class="stars" fill="white"></g>
+      <circle cx="307" cy="72" r="25" fill="var(--sun)"/>
+      <g class="birds" fill="none" stroke="#365d89" stroke-width="1.6" stroke-linecap="round">
+        <path d="M144 51q5 0 8 4q2-5 8-6M171 39q4 0 6 3q2-4 6-4M175 60q3 0 5 2q2-3 5-3"/>
+      </g>
+      <g id="mountains"></g>
+    </svg>
+    <button type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg class="day" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>
+      </svg>
+      <svg class="night" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 14A9 9 0 0 1 10 3a8 8 0 0 0 11 11Z"/>
+      </svg>
+    </button>
+  </header>
+  <div class="details">
+    <div class="avatar" aria-hidden="true">KN</div>
+    <h1 id="name">Karan Nagpal</h1>
+    <p>Software Engineer</p>
+    <h2>Technical skills</h2>
+    <ul>
+      <li><svg viewBox="-12 -12 24 24" fill="none" stroke="#08a6d0" stroke-width="1.4" aria-hidden="true">
+        <circle r="1.6" fill="#08a6d0"/><ellipse rx="11" ry="4"/><ellipse rx="11" ry="4" transform="rotate(60)"/><ellipse rx="11" ry="4" transform="rotate(-60)"/>
+      </svg>React</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect width="24" height="24" rx="4" fill="#3178c6"/><text x="4" y="20" font-family="Arial" font-weight="bold" font-size="15" fill="white">TS</text>
+      </svg>TypeScript</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 0L23 6V18L12 24L1 18V6Z" fill="#45994b"/><text x="5" y="16" font-family="Arial" font-size="10" font-weight="bold" fill="white">JS</text>
+      </svg>Node.js</li>
+    </ul>
+  </div>
+</main>
+<script>
+  const toggle = document.querySelector('button');
+  function updateToggle() {
+    toggle.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+    toggle.title = root.dataset.theme === 'dark' ? 'Use light mode' : 'Use dark mode';
+  }
+  updateToggle();
+  toggle.onclick = () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    updateToggle();
+    try { localStorage.setItem('profile-theme', root.dataset.theme) } catch {}
+  };
+
+  // Draw the same mountain silhouette on every visit.
+  let seed = 72;
+  function random() {
+    seed = seed * 16807 % 2147483647;
+    return seed / 2147483647;
+  }
+  document.querySelector('.stars').innerHTML = Array.from({length:65}, () =>
+    `<circle cx="${random()*480}" cy="${random()*95}" r="${random()+.25}"/>`).join('');
+  function ridge(color, heights, trees = 0) {
+    let path = 'M0 190', pines = '';
+    for (let x = 0; x <= 480; x += 2) {
+      const i = Math.min(15, Math.floor(x/30));
+      const y = heights[i] + (heights[i+1]-heights[i])*(x/30-i)
+        + 2*Math.sin(x*.26) + random()*3;
+      path += `L${x} ${y}`;
+      if (trees) {
+        const h = trees * (.18 + random()**3) * (.45 + Math.abs(x-240)/260);
+        pines += `<use href="#pine" transform="translate(${x} ${y-h}) scale(${h/38} ${h/29})"/>`;
+      }
+    }
+    document.querySelector('#mountains').insertAdjacentHTML('beforeend',
+      `<g fill="var(--${color})"><path d="${path}L480 190Z"/>${pines}</g>`);
+  }
+  ridge('far',[87,78,92,89,103,96,79,91,71,90,104,95,82,96,81,91,76]);
+  ridge('mid',[79,95,99,114,105,112,119,110,95,108,121,111,102,83,101,94,85]);
+  ridge('near',[97,108,121,118,132,138,128,122,135,142,133,126,114,117,100,97,83]);
+  ridge('forest',[119,129,132,145,149,147,151,158,156,151,146,142,132,136,125,119,116],15);
+  ridge('front',[142,149,162,163,171,172,180,183,181,177,169,165,157,154,149,146,137],42);
+</script>
+</body>
+</html>
